@@ -1,0 +1,44 @@
+HTML interview questions often cover the fundamentals of the language, including its structure, tags, elements, attributes, and common uses. Expect questions about the difference between HTML and HTML5, semantic elements, block vs. inline elements, and how to structure a basic HTML document. Practical questions about creating forms, tables, lists, and embedding media (images, videos) are also common. 
+Here's a more detailed breakdown:
+Basic HTML Concepts:
+What is HTML? according to Wikipedia
+What is the structure of a basic HTML document?
+What are HTML tags and elements?
+What are HTML attributes and how are they used?
+What are semantic elements and why are they important?
+Explain the difference between block-level and inline elements. according to GUVI
+What is the purpose of the <head> and <body> tags?
+What is the <!DOCTYPE html> declaration and why is it important? according to Medium
+What is the difference between HTML and HTML5?
+What are some common HTML entities?
+What are empty elements? 
+Common HTML Elements & Features:
+How do you create a hyperlink?
+How do you embed an image?
+How do you create a table?
+How do you create lists (ordered and unordered)?
+How do you create a form?
+How do you include CSS and JavaScript in an HTML document?
+What are the different input types available in HTML forms?
+How do you create a dropdown menu?
+What is an iframe and how is it used? 
+Specific HTML Tags & Attributes:
+What is the purpose of the <div> and <span> tags? according to GUVI 
+What is the purpose of the <a> tag? 
+What is the purpose of the <img> tag and the alt attribute? 
+What is the difference between the <strong> and <b> tags? 
+What is the purpose of the id and class attributes? 
+What are data attributes? 
+HTML5 Specific Questions:
+What are some of the new semantic elements introduced in HTML5? 
+How do you embed audio and video in HTML5? 
+Other Important Questions:
+How do you make a link open in a new tab? 
+How do you create a comment in HTML? 
+What is the difference between position: relative, absolute, fixed, and sticky in CSS? 
+Beyond the Basics:
+What are some ways to optimize website assets loading? 
+How do you handle responsive images? 
+Can you describe a personal project where you implemented the user interface for a website? 
+What would you change about our company's website to improve the user interface? 
+This list provides a comprehensive overview of the topics and questions you might encounter during an HTML interview. 

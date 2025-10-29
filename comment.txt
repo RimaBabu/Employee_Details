@@ -1,0 +1,345 @@
+chatgbt recommendation
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+export default function Create() {
+  const [employeeId, setEmployeeId] = useState('');
+  const [name, setName] = useState('');
+  const [daysWorked, setDaysWorked] = useState('');
+  const [perDaySalary, setPerDaySalary] = useState('');
+  const [epf, setEpf] = useState('');
+  const [esi, setEsi] = useState('');
+  const [netSalary, setNetSalary] = useState('');
+  const [grossSalary, setGrossSalary] = useState('');
+  const navigate = useNavigate();
+
+  const calculateSalary = () => {
+    if (!employeeId || !name || !daysWorked || !perDaySalary) {
+      alert("Please fill in all the fields to calculate salary.");
+      return;
+    }
+
+    const gross = parseInt(daysWorked) * parseFloat(perDaySalary);
+    const epfAmount = gross * 0.10;
+    const esiAmount = gross * 0.05;
+    const net = gross - epfAmount - esiAmount;
+
+    setGrossSalary(gross.toFixed(2));
+    setEpf(epfAmount.toFixed(2));
+    setEsi(esiAmount.toFixed(2));
+    setNetSalary(net.toFixed(2));
+  };
+
+  const renderTextAreaData = () => {
+    if (!employeeId || !name || !daysWorked || !perDaySalary) return "";
+
+    let output = "";
+
+    output +=
+      "Employee ID".padEnd(20) +
+      "Name".padEnd(20) +
+      "Days Worked".padEnd(20) +
+      "Per Day Salary".padEnd(25) +
+      "Gross Salary".padEnd(20) + "\n";
+
+    output += "-".repeat(100) + "\n";
+
+    output +=
+      employeeId.padEnd(20) +
+      name.padEnd(20) +
+      daysWorked.toString().padEnd(20) +
+      perDaySalary.toString().padEnd(25) +
+      (grossSalary ? grossSalary.toString().padEnd(20) : "") + "\n";
+
+    return output;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!grossSalary || !netSalary) {
+      alert("Please calculate salary before submitting.");
+      return;
+    }
+
+    const employeeData = {
+      employeeId,
+      name,
+      daysWorked,
+      grossSalary,
+      netSalary
+    };
+
+    fetch("http://localhost:5002/Employee", {
+      method: 'POST',
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(employeeData)
+    })
+      .then(() => {
+        alert("Your data is successfully stored");
+        navigate("/employeetable");
+      })
+      .catch((err) => console.log(err.message));
+  };
+
+  return (
+    <div className="new-container">
+      <h1 className="create-head" style={{ fontFamily: "cursive" }}>New Employee Entry</h1>
+      <hr />
+      <form className="form-container" onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label htmlFor="employeeId">Employee Id</label>
+          <input value={employeeId} onChange={(e) => setEmployeeId(e.target.value)} type="text" id="employeeId" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="name">Name</label>
+          <input value={name} onChange={(e) => setName(e.target.value)} type="text" id="name" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="workedDays">No_Of_Days_Worked</label>
+          <input value={daysWorked} onChange={(e) => setDaysWorked(e.target.value)} type="number" id="workedDays" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="wages">Per_Day_Salary</label>
+          <input value={perDaySalary} onChange={(e) => setPerDaySalary(e.target.value)} type="number" id="wages" />
+        </div>
+
+        <button type="button" className="btn btn-next" onClick={calculateSalary}>Calculate Salary</button>
+        <br /><br />
+
+        <div className="entry-box">
+          <div className="entry-header" style={{ fontWeight: "bold", backgroundColor: "black", color: "white", padding: "5px" }}>
+            Entry Data
+          </div>
+          <textarea
+            value={renderTextAreaData()}
+            className="entry-textarea"
+            rows="8"
+            cols="100"
+            readOnly
+            style={{ fontFamily: "monospace", whiteSpace: "pre" }}
+          />
+        </div>
+
+        <br />
+        <div className="form-group">
+          <label htmlFor="epf">EPF (10%)</label>
+          <input type="text" id="epf" value={epf} readOnly />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="esi">ESI (5%)</label>
+          <input type="text" id="esi" value={esi} readOnly />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="netSalary">NET-SALARY</label>
+          <input type="text" id="netSalary" value={netSalary} readOnly />
+        </div>
+
+        <button type="submit" className="btn btn-save">Submit</button>
+      </form>
+    </div>
+  );
+}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+my own recommendation 
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+export default function Create() {
+  const [employeeId, setEmployeeId] = useState('');
+  const [name, setName] = useState('');
+  const [daysWorked, setDaysWorked] = useState('');
+  const [perDaySalary, setPerDaySalary] = useState('');
+  const [employeeList, setEmployeeList] = useState([]);
+  const [epf, setEpf] = useState('');
+  const [esi, setEsi] = useState('');
+  const [netSalary, setNetSalary] = useState('');
+  const [grossSalary, setGrossSalary] = useState('');
+  const navigate = useNavigate();
+
+  const handleAdd = (e) => {
+    e.preventDefault();
+
+    if (!employeeId.trim() || !name.trim() || !daysWorked.trim() || !perDaySalary.trim()) {
+      alert("Please fill in all the fields before adding to the list.");
+      return;
+    }
+
+    const calculatedGross = parseInt(daysWorked) * parseFloat(perDaySalary);
+    const newEntry = {
+      employeeId: employeeId,
+      name: name,
+      daysWorked: daysWorked,
+      perDaySalary: perDaySalary,
+      grossSalary: calculatedGross.toFixed(2),
+    };
+
+    setEmployeeList([...employeeList, newEntry]);
+
+    // Clear input fields
+    setEmployeeId('');
+    setName('');
+    setDaysWorked('');
+    setPerDaySalary('');
+  };
+
+  const renderTextAreaData = () => {
+    if (employeeList.length === 0) {
+      return "";
+    }
+
+    let output = "";
+
+    // Table headers
+    output +=
+      "Employee ID".padEnd(20) +
+      "Name".padEnd(20) +
+      "Days Worked".padEnd(20) +
+      "Per Day Salary".padEnd(25) +
+      "Gross Salary".padEnd(20) + "\n";
+
+    output += "-".repeat(100) + "\n";
+
+    // Table rows
+    employeeList.forEach(emp => {
+      output +=
+        emp.employeeId.toString().padEnd(20) +
+        emp.name.padEnd(20) +
+        emp.daysWorked.toString().padEnd(20) +
+        emp.perDaySalary.toString().padEnd(25) +
+        emp.grossSalary.toString().padEnd(20) + "\n";
+    });
+
+    return output;
+  };
+
+  const handleNext = (e) => {
+    e.preventDefault();
+
+    if (employeeList.length === 0) {
+      alert("Please add at least one employee entry before calculating salary.");
+      return;
+    }
+
+    const lastEmployee = employeeList[employeeList.length - 1];
+    const gross = parseFloat(lastEmployee.grossSalary);
+
+    const epfAmount = gross * 0.10;
+    const esiAmount = gross * 0.05;
+    const net = gross - epfAmount - esiAmount;
+
+    setGrossSalary(gross.toFixed(2));
+    setEpf(epfAmount.toFixed(2));
+    setEsi(esiAmount.toFixed(2));
+    setNetSalary(net.toFixed(2));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!netSalary) {
+      alert("Please complete the entire details");
+      return;
+    }
+
+    const employeeData = {
+      employeeId,
+      name,
+      daysWorked,
+      grossSalary,
+      netSalary
+
+     
+    };
+    console.log(employeeData);
+   
+     fetch("http://localhost:5002/Employee", {
+      method: 'POST',
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(employeeData)
+    })
+      .then((res) => {
+        alert("Your data is successfully stored");
+        navigate("/employeetable");
+      })
+      .catch((err) => console.log(err.message));
+  };
+
+  return (
+    <>
+      <div className="new-container">
+        <h1 className="create-head" style={{ fontFamily: "cursive" }}>New Employee Entry</h1>
+        <hr />
+        <form className="form-container" onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="employeeId">Employee Id</label>
+            <input value={employeeId} onChange={(e) => setEmployeeId(e.target.value)} type="text" id="employeeId" name="employeeId" />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="name">Name</label>
+            <input value={name} onChange={(e) => setName(e.target.value)} type="text" id="name" name="name" />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="workedDays">No_Of_Days_Worked</label>
+            <input value={daysWorked} onChange={(e) => setDaysWorked(e.target.value)} type="number" id="workedDays" name="workedDays" />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="wages">Per_Day_Salary</label>
+            <input value={perDaySalary} onChange={(e) => setPerDaySalary(e.target.value)} type="number" id="wages" name="wages" />
+          </div>
+
+          <button className="btn add-list" onClick={handleAdd}>Add to list</button>
+          <br /><br />
+
+          <div className="entry-box">
+            <div className="entry-header" style={{ fontWeight: "bold", backgroundColor: "black", color: "white", padding: "5px" }}>Entry Data</div>
+            <textarea
+              value={renderTextAreaData()}
+              className="entry-textarea"
+              rows="10"
+              cols="100"
+              readOnly
+              style={{ fontFamily: "monospace", whiteSpace: "pre" }}
+            />
+          </div>
+
+          <br />
+          <button onClick={handleNext} className="btn btn-next">Next</button>
+          <br /><br />
+
+          <div className="form-group">
+            <label htmlFor="epf">EPF (10%)</label>
+            <input type="text" id="epf" name="epf" value={epf} readOnly />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="esi">ESI (5%)</label>
+            <input type="text" id="esi" name="esi" value={esi} readOnly />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="netSalary">NET-SALARY</label>
+            <input style={{ padding: "19px" }} type="text" id="netSalary" name="netSalary" value={netSalary} readOnly />
+          </div>
+
+          <button type="submit" className="btn btn-save">Submit</button>
+        </form>
+      </div>
+    </>
+  );
+}

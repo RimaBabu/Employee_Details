@@ -1,0 +1,31 @@
+{
+  "Employee": [
+    {
+      "id": "1",
+      "name": "Anushree",
+      "daysWorked": "28",
+      "grossSalary": "28000.00",
+      "epf": "2800.00",
+      "esi": "1400.00",
+      "netSalary": "23800.00"
+    },
+    {
+      "id": "2",
+      "name": "Umadevi",
+      "daysWorked": "21",
+      "grossSalary": "25200.00",
+      "epf": "2520.00",
+      "esi": "1260.00",
+      "netSalary": "21420.00"
+    },
+    {
+      "id": "23",
+      "name": "priya",
+      "daysWorked": "23",
+      "grossSalary": "7935.00",
+      "epf": "793.50",
+      "esi": "396.75",
+      "netSalary": "6744.75"
+    }
+  ]
+}
